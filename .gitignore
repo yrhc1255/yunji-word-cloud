@@ -1,0 +1,8 @@
+.firebase/
+.config/
+.corepack/
+.npm-cache/
+firebase-debug.log
+firepit-log.txt
+.firebase-cli.exe
+node_modules/

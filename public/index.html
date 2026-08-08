@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4efe5" />
+    <meta name="description" content="適合課堂腦力激盪與即時回饋的中文文字雲工具。" />
+    <title>雲集｜課堂文字雲</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="雲集首頁"><span class="brand-mark">雲</span><span>雲集</span></a>
+      <p>把全班的想法，聚成一朵雲。</p>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="intro">
+          <span class="eyebrow">CLASSROOM WORD CLOUD</span>
+          <h1 id="page-title">每一個答案，<br /><em>都值得被看見。</em></h1>
+          <p class="lead">輸入關鍵詞，讓重複出現的想法自然放大。適合課前預測、概念整理與課後回顧。</p>
+        </div>
+
+        <div class="control-card">
+          <form id="word-form">
+            <label for="word-input">加入關鍵詞</label>
+            <div class="input-row">
+              <input id="word-input" name="word" type="text" maxlength="18" autocomplete="off" placeholder="例如：光合作用" required />
+              <button type="submit">加入</button>
+            </div>
+            <p class="hint">可用逗號、頓號或換行一次加入多個詞語</p>
+          </form>
+          <div class="stats" aria-live="polite">
+            <div><strong id="total-count">0</strong><span>總回應</span></div>
+            <div><strong id="unique-count">0</strong><span>不同詞語</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cloud-section" aria-labelledby="cloud-title">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">LIVE VIEW</span>
+            <h2 id="cloud-title">班級文字雲</h2>
+          </div>
+          <div class="actions">
+            <button id="download-btn" class="secondary" type="button">下載圖片</button>
+            <button id="clear-btn" class="ghost" type="button">全部清除</button>
+          </div>
+        </div>
+
+        <div id="cloud" class="cloud" role="img" aria-label="由輸入內容產生的文字雲">
+          <div class="empty-state">
+            <span>01</span>
+            <p>從上方輸入第一個詞語<br />開始聚集全班的想法</p>
+          </div>
+        </div>
+        <p class="tip">提示：點選文字雲中的詞語，可移除一次回應。</p>
+      </section>
+    </main>
+
+    <footer><span>雲集 YUNJI</span><span>為課堂思考而設計</span></footer>
+    <canvas id="export-canvas" hidden></canvas>
+    <script src="app.js"></script>
+  </body>
+</html>
